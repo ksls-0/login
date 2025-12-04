@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Inter 字体，提升排版质感 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- 引入 Phosphor Icons 图标库 -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* 使用极浅的灰色背景，让纯白卡片突显出来 */
+            background-color: #fafafa; 
+        }
+        
+        /* 柔和的淡入动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* 自定义输入框聚焦样式，移除默认蓝框，使用柔和阴影 */
+        .input-minimal:focus {
+            outline: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-color: #e5e7eb;
+            background-color: #ffffff;
+        }
+
+        /* 按钮悬停时的细微上浮 */
+        .btn-hover {
+            transition: all 0.3s ease;
+        }
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 背景装饰圆圈 */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%);
+            z-index: -1;
+            /* 增加模糊度，使其更加柔和 */
+            filter: blur(80px); 
+        }
+
+        /* 桌面端特有的背景效果 */
+        @media (min-width: 1024px) {
+            .lg-circle-1 {
+                width: 700px;
+                height: 700px;
+                top: -100px;
+                left: -100px;
+                opacity: 0.5;
+            }
+            .lg-circle-2 {
+                width: 500px;
+                height: 500px;
+                bottom: -50px;
+                right: -50px;
+                opacity: 0.4;
+            }
+        }
+    </style>
+</head>
+<body class="h-screen w-full flex items-center justify-center relative overflow-hidden text-slate-800">
+
+    <!-- 背景装饰：在大屏幕上更加优雅和分散 -->
+    <!-- 手机端和桌面端使用不同的尺寸和位置 -->
+    <div class="bg-circle w-[400px] h-[400px] -top-12 -left-12 opacity-60 lg-circle-1"></div>
+    <div class="bg-circle w-[300px] h-[300px] bottom-6 right-6 opacity-40 lg-circle-2"></div>
+
+    <!-- 登录卡片主体 -->
+    <div class="
+        w-full 
+        max-w-xs  /* 手机端：320px */
+        md:max-w-sm /* 中屏：384px */
+        lg:max-w-sm /* 大屏：384px */
+        bg-white 
+        p-4 /* 内部填充大幅缩小 */
+        lg:p-6 /* 大屏填充进一步缩小 */
+        rounded-3xl 
+        shadow-[0_20px_40px_rgba(0,0,0,0.04)] 
+        animate-fade-in 
+        border 
+        border-slate-100 
+        mx-4
+    ">
+        
+        <!-- 顶部 Logo 区域 -->
+        <div class="flex flex-col items-center mb-4 lg:mb-6">
+            <!-- Logo 尺寸缩小 -->
+            <div class="w-8 h-8 bg-black text-white rounded-lg flex items-center justify-center text-lg mb-2 shadow-lg">
+                <i class="ph ph-asterisk-simple"></i>
+            </div>
+            <h1 class="text-xl font-semibold tracking-tight text-slate-900">欢迎回来</h1>
+            <p class="text-xs text-slate-400 mt-1">请输入您的账号以继续</p>
+        </div>
+
+        <!-- 登录表单 -->
+        <form onsubmit="handleLogin(event)" class="space-y-3">
+            
+            <!-- 邮箱输入 -->
+            <div class="space-y-1">
+                <label for="email" class="text-xs font-medium text-slate-500 uppercase tracking-wider ml-1">邮箱</label>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-slate-800 transition-colors">
+                        <i class="ph ph-envelope-simple text-lg"></i>
+                    </div>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        class="input-minimal w-full pl-10 pr-3 py-2 bg-slate-50 border border-transparent rounded-xl text-slate-800 placeholder-slate-400 transition-all duration-300"
+                        placeholder="name@example.com"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- 密码输入 -->
+            <div class="space-y-1">
+                <div class="flex justify-between items-center ml-1">
+                    <label for="password" class="text-xs font-medium text-slate-500 uppercase tracking-wider">密码</label>
+                    <a href="#" class="text-xs text-slate-500 hover:text-black transition-colors">忘记密码?</a>
+                </div>
+                <div class="relative group">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-slate-800 transition-colors">
+                        <i class="ph ph-lock-key text-lg"></i>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="input-minimal w-full pl-10 pr-10 py-2 bg-slate-50 border border-transparent rounded-xl text-slate-800 placeholder-slate-400 transition-all duration-300"
+                        placeholder="••••••••"
+                        required
+                    >
+                    <!-- 显隐密码按钮 -->
+                    <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition-colors focus:outline-none">
+                        <i class="ph ph-eye-slash text-lg" id="eyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 登录按钮 -->
+            <button 
+                type="submit" 
+                class="btn-hover w-full bg-slate-900 text-white font-medium py-2 rounded-xl shadow-lg shadow-slate-200 mt-3 flex items-center justify-center gap-2 group text-sm"
+            >
+                <span>登 录</span>
+                <i class="ph ph-arrow-right text-lg group-hover:translate-x-1 transition-transform"></i>
+            </button>
+        </form>
+
+        <!-- 分割线 -->
+        <div class="relative my-4 lg:my-5">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-slate-100"></div>
+            </div>
+            <div class="relative flex justify-center text-xs uppercase">
+                <span class="bg-white px-2 text-slate-400">其他方式</span>
+            </div>
+        </div>
+
+        <!-- 社交登录 (极简风格) -->
+        <div class="grid grid-cols-2 gap-2">
+            <button class="flex items-center justify-center gap-2 py-1.5 border border-slate-100 rounded-xl hover:bg-slate-50 transition-colors text-slate-600 text-xs font-medium">
+                <i class="ph ph-google-logo text-base"></i>
+                Google
+            </button>
+            <button class="flex items-center justify-center gap-2 py-1.5 border border-slate-100 rounded-xl hover:bg-slate-50 transition-colors text-slate-600 text-xs font-medium">
+                <i class="ph ph-apple-logo text-base"></i>
+                Apple
+            </button>
+        </div>
+
+        <!-- 底部注册链接 -->
+        <p class="mt-4 text-center text-xs text-slate-400">
+            还没有账号？ 
+            <a href="#" class="font-medium text-slate-900 hover:underline decoration-1 underline-offset-4">立即注册</a>
+        </p>
+    </div>
+
+    <!-- 简单的 Toast 提示 (隐藏) -->
+    <div id="toast" class="fixed top-4 left-1/2 transform -translate-x-1/2 bg-slate-900 text-white px-5 py-2 rounded-full shadow-2xl flex items-center gap-2 transition-all duration-500 opacity-0 -translate-y-10 pointer-events-none">
+        <i class="ph ph-check-circle text-green-400 text-lg"></i>
+        <span class="text-sm font-medium">登录成功，正在跳转...</span>
+    </div>
+
+    <script>
+        // 切换密码可见性
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.classList.remove('ph-eye-slash');
+                eyeIcon.classList.add('ph-eye');
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.classList.remove('ph-eye');
+                eyeIcon.classList.add('ph-eye-slash');
+            }
+        }
+
+        // 处理登录逻辑 (模拟)
+        function handleLogin(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+
+            // 按钮 Loading 状态
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ph ph-spinner animate-spin text-xl"></i>`;
+            btn.classList.add('opacity-80', 'cursor-not-allowed');
+
+            // 模拟网络请求
+            setTimeout(() => {
+                // 显示成功提示
+                showToast();
+                
+                // 恢复按钮 (可选，实际项目中通常会跳转页面)
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalContent;
+                    btn.classList.remove('opacity-80', 'cursor-not-allowed');
+                }, 2000);
+            }, 1500);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', '-translate-y-10');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-10');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
